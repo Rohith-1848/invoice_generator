@@ -1,0 +1,119 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    padding: 20px;
+}
+
+.container {
+    max-width: 750px;
+    background-color: white;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: darkblue;
+}
+
+h2 {
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 8px;
+    margin-top: 25px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.product {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.product input {
+    min-width: 0;
+}
+
+button {
+    background-color: darkblue;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: royalblue;
+}
+
+.delete {
+    background-color: red;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+h3 {
+    color: green;
+}
+
+#message {
+    color: green;
+    font-weight: bold;
+}
+
+#invoiceOutput {
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    display: none;
+}
+
+#invoiceOutput table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#invoiceOutput th,
+#invoiceOutput td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+    }
+
+    .container > *:not(#invoiceOutput) {
+        display: none;
+    }
+
+    #invoiceOutput {
+        display: block;
+        border: none;
+    }
+}

@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Smart Invoice Generator</h1>
+
+    <!-- Company Details -->
+    <h2>Company Details</h2>
+
+    <input type="text" id="companyName" placeholder="Company Name">
+    <textarea id="companyAddress" placeholder="Company Address"></textarea>
+    <input type="text" id="companyPhone" placeholder="Company Phone">
+    <input type="email" id="companyEmail" placeholder="Company Email">
+
+    <!-- Customer Details -->
+    <h2>Customer Details</h2>
+
+    <input type="text" id="customerName" placeholder="Customer Name">
+    <textarea id="customerAddress" placeholder="Customer Address"></textarea>
+    <input type="text" id="customerPhone" placeholder="Customer Phone">
+    <input type="email" id="customerEmail" placeholder="Customer Email">
+
+    <!-- Invoice Details -->
+    <h2>Invoice Details</h2>
+
+    <input type="text" id="invoiceNumber" placeholder="Invoice Number">
+
+    <label>Invoice Date</label>
+    <input type="date" id="invoiceDate">
+
+    <label>Due Date</label>
+    <input type="date" id="dueDate">
+
+    <!-- Product Details -->
+    <h2>Product Details</h2>
+
+    <div id="products"></div>
+
+    <button type="button" onclick="addProduct()">
+        Add Product
+    </button>
+
+    <!-- GST -->
+    <h2>GST Details</h2>
+
+    <label>GST Percentage (%)</label>
+    <input type="number" id="gst" value="18" min="0" max="100">
+
+    <!-- Invoice Summary -->
+    <h2>Invoice Summary</h2>
+
+    <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+
+    <p>GST Amount: ₹<span id="gstAmount">0.00</span></p>
+
+    <h3>Grand Total: ₹<span id="grandTotal">0.00</span></h3>
+
+    <!-- Payment Details -->
+    <h2>Payment Details</h2>
+
+    <label>Payment Method</label>
+    <select id="paymentMethod">
+        <option value="">Select Payment Method</option>
+        <option value="Cash">Cash</option>
+        <option value="UPI">UPI</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Card">Card</option>
+    </select>
+
+    <label>Payment Status</label>
+    <select id="paymentStatus">
+        <option value="Unpaid">Unpaid</option>
+        <option value="Paid">Paid</option>
+        <option value="Partially Paid">Partially Paid</option>
+    </select>
+
+    <!-- Buttons -->
+    <div class="buttons">
+
+        <button type="button" onclick="calculateTotal()">
+            Calculate Total
+        </button>
+
+        <button type="button" onclick="generateInvoice()">
+            Generate Invoice
+        </button>
+
+        <button type="button" onclick="saveInvoice()">
+            Save Invoice
+        </button>
+
+        <button type="button" onclick="printInvoice()">
+            Print / Save PDF
+        </button>
+
+        <button type="button" onclick="clearForm()">
+            Clear Form
+        </button>
+
+    </div>
+
+    <p id="message"></p>
+
+    <!-- Generated Invoice -->
+    <div id="invoiceOutput"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
